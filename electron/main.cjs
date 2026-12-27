@@ -76,7 +76,7 @@ function createStaticServer(distDir) {
 
 async function createWindow() {
   const distDir = path.join(__dirname, '..', 'dist');
-  const iconPath = path.join(__dirname, '..', 'public', 'pwa-512x512.png');
+  const iconPath = path.join(distDir, 'pwa-512x512.png');
 
   const started = await createStaticServer(distDir);
   server = started.server;

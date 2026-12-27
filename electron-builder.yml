@@ -2,19 +2,25 @@ appId: com.macro.painel
 productName: Macro
 extraMetadata:
   main: electron/main.cjs
+  version: 1.0.0
+  description: Painel de macros, binds F8 e utilitarios para MTA:SA
+  author: Macro
 directories:
   output: release
 files:
   - dist/**/*
   - electron/main.cjs
-  - public/pwa-512x512.png
   - package.json
 win:
   icon: public/pwa-512x512.png
+  forceCodeSigning: false
   target:
-    - nsis
     - portable
+    - nsis
+portable:
+  artifactName: Macro.exe
 nsis:
+  artifactName: Macro-Setup.exe
   oneClick: false
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
