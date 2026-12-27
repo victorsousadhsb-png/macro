@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--app-canvas);
+  --color-surface: var(--app-surface);
+  --color-surface-elevated: var(--app-surface-elevated);
+  --color-border-subtle: var(--app-border-subtle);
+  --color-border-strong: var(--app-border-strong);
+  --color-ink: var(--app-ink);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-ink-faint: var(--app-ink-faint);
+  --color-accent: #F5A623;
+  --color-accent-hover: #FFB940;
+  --color-accent-soft: var(--app-accent-soft);
+}
+
+:root {
+  --app-canvas: #070708;
+  --app-sidebar: #0B0B0D;
+  --app-surface: #0E0E11;
+  --app-surface-elevated: #141418;
+  --app-surface-deep: #08080A;
+  --app-border-subtle: #1F1F25;
+  --app-border-card: #222228;
+  --app-border-strong: #2E2E36;
+  --app-ink: #F5F5F7;
+  --app-ink-soft: #CBD5E1;
+  --app-ink-muted: #9898A2;
+  --app-ink-faint: #6E6E78;
+  --app-accent-soft: #261D0A;
+  --app-accent-text: #FFE099;
+  --app-slider-track: #26262E;
+  --app-switch-off: #222228;
+  --app-switch-off-knob: #7A7A84;
+  color-scheme: dark;
+}
+
+html.theme-light {
+  --app-canvas: #F6F6F8;
+  --app-sidebar: #FFFFFF;
+  --app-surface: #FFFFFF;
+  --app-surface-elevated: #F1F1F4;
+  --app-surface-deep: #EFEFF2;
+  --app-border-subtle: #E4E4E8;
+  --app-border-card: #DDDDE3;
+  --app-border-strong: #C9C9D2;
+  --app-ink: #111114;
+  --app-ink-soft: #2E2E36;
+  --app-ink-muted: #5C5C66;
+  --app-ink-faint: #84848F;
+  --app-accent-soft: #FFF4DC;
+  --app-accent-text: #945B00;
+  --app-slider-track: #DDDDE3;
+  --app-switch-off: #D6D6DE;
+  --app-switch-off-knob: #FFFFFF;
+  color-scheme: light;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--app-canvas);
+    color: var(--app-ink);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--app-border-strong) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--app-border-strong);
+    border-radius: 9999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.sidebar-active-gold {
+  background: linear-gradient(90deg, rgba(245, 166, 35, 0.18) 0%, rgba(245, 166, 35, 0.04) 75%, rgba(245, 166, 35, 0) 100%);
+}
+
+/* Custom gold range slider */
+.gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.gold-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #F5A623;
+  border: 2px solid var(--app-surface);
+  box-shadow: 0 0 0 1px rgba(245, 166, 35, 0.5);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.gold-slider:not(:disabled)::-webkit-slider-thumb:hover {
+  background: #FFB940;
+  transform: scale(1.1);
+}
+
+.gold-slider:disabled::-webkit-slider-thumb {
+  background: #9E7422;
+}
+
+.gold-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #F5A623;
+  border: 2px solid var(--app-surface);
+  box-shadow: 0 0 0 1px rgba(245, 166, 35, 0.5);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.gold-slider:disabled::-moz-range-thumb {
+  background: #9E7422;
+}
+
+/* Splash intro animations */
+@keyframes splashBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-splash-bar {
+  transform-origin: left center;
+  animation: splashBar 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-splash-fade-up {
+  animation: splashFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

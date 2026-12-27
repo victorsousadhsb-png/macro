@@ -1,0 +1,6 @@
+{
+  "name": "BindCraft MTA",
+  "description": "Criador de macros, sequências de chat RP e binds para Multi Theft Auto: San Andreas com exportação para console F8, AutoHotkey e coreconfig.xml.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
